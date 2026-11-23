@@ -1,6 +1,6 @@
 # 🍯 Miel
 
-A honey-gold theme for Neovim, Pi, Tmux, Oh My Posh and Oh My Zsh.
+A honey-gold theme for Neovim, Pi, Tmux and Oh My Zsh.
 
 Work well with [oasis moonlight](https://github.com/uhs-robert/oasis.nvim) (included as dependencies for nvim).
 
@@ -8,9 +8,9 @@ Work well with [oasis moonlight](https://github.com/uhs-robert/oasis.nvim) (incl
 
 - [Neovim miel](docs/neovim.md): Oasis Moonlight highlights, lualine theme, borders, and Alpha dashboard.
 - [Pi miel](docs/pi.md): Miel theme and status footer.
-- [Oh My Posh](docs/oh-my-posh.md): shell prompt with Miel colors, Git, worktree and stash status.
-- [Oh My Zsh](docs/oh-my-zsh.md): native Zsh theme with the same prompt layout and version indicators.
+- [Oh My Zsh](docs/oh-my-zsh.md): native Zsh prompt with Miel colors, Git status and version indicators.
 - [tmux miel](docs/tmux.md): status bar, pane borders, and window labels.
+- [gtklock miel](docs/gtklock.md): terminal-style authentication panel with honey-gold Matrix rain.
 
 ### Nvim
 
@@ -28,10 +28,6 @@ Work well with [oasis moonlight](https://github.com/uhs-robert/oasis.nvim) (incl
 ### Pi 
 
 <img width="2550" height="593" alt="pi" src="https://github.com/user-attachments/assets/a7c9b14c-ed38-47c6-8ce1-dd6b30c11202" />
-
-### Oh my posh
-
-<img width="718" height="261" alt="omp" src="https://github.com/user-attachments/assets/f93b803e-3bcb-41bc-8c49-97fd2b07d6b2" />
 
 ## Install
 
@@ -86,27 +82,13 @@ The package installs the Miel theme, footer extension, and Codex quota extension
 
 The footer uses custom color and unicode thinking level. The context colors are gradient in function of the %. Codex models show their 5-hour and weekly quota meters with reset times. Only Codex is supported for now. Install the Codex CLI and sign in with the same ChatGPT account to show the quota meters.
 
-### [Oh My Posh](https://ohmyposh.dev)
-
-Link and load Oh My Posh from the shared clone:
-
-```sh
-ln -s ~/.config/miel/oh-my-posh/scripts/miel-versions.sh ~/.local/bin/miel-versions
-
-# ~/.zshrc
-eval "$(oh-my-posh init zsh --config ~/.config/miel/oh-my-posh/themes/miel.omp.json)"
-```
-
-For Bash, replace `zsh` with `bash` and add it to `~/.bashrc`.
-
 ### [Oh My Zsh](https://ohmyz.sh/)
 
-Link the native theme and version helper from the shared clone:
+Link the native theme from the shared clone:
 
 ```sh
 ln -s ~/.config/miel/oh-my-zsh/themes/miel.zsh-theme \
   "${ZSH_CUSTOM:-$ZSH/custom}/themes/miel.zsh-theme"
-ln -s ~/.config/miel/oh-my-posh/scripts/miel-versions.sh ~/.local/bin/miel-versions
 ```
 
 Set the theme in `~/.zshrc`:
@@ -115,7 +97,7 @@ Set the theme in `~/.zshrc`:
 ZSH_THEME="miel"
 ```
 
-The native theme does not require Oh My Posh.
+The theme loads the bundled checks from `shared/versions/` in one helper invocation.
 
 ### [Tmux](https://github.com/tmux/tmux/wiki)
 
@@ -136,13 +118,15 @@ Window labels are Fraktur `𝖆` (a) through `𝖟` (z). Higher indexes use thei
 
 ### [gtklock](https://github.com/jovanlanik/gtklock)
 
-Start gtklock with the Miel stylesheet:
+Build the gtklock 4.0.x animation module and launch the theme:
 
 ```sh
-gtklock --style ~/.config/miel/gtklock/style.css
+make -C ~/.config/miel/gtklock
+~/.config/miel/gtklock/lock.sh
 ```
 
-For Hypridle, set `lock_cmd` to `pidof gtklock || gtklock --style ~/.config/miel/gtklock/style.css`.
+Use the launcher for your compositor shortcut and Hypridle lock commands.
+See [gtklock](docs/gtklock.md) for dependencies, a non-locking preview, and verification limits.
 
 ## Develop
 

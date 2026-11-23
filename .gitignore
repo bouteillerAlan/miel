@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+/gtklock/matrix.so
+/gtklock/preview
+/gtklock/matrix-test
