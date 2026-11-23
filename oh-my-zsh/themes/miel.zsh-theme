@@ -1,8 +1,11 @@
 # Miel theme for Oh My Zsh
 
 setopt prompt_subst
+zmodload zsh/datetime
 
-: ${MIEL_VERSIONS_COMMAND:=miel-versions}
+typeset -g MIEL_COMMAND_START=''
+
+: ${MIEL_VERSIONS_COMMAND:=${${(%):-%x}:A:h:h:h}/shared/versions/miel-versions.sh}
 
 _miel_path() {
   local -a parts output
@@ -49,28 +52,37 @@ _miel_git() {
   result+=" ${branch}"
   [[ -n ${branch_status} ]] && result+=" ${branch_status}"
   result+="${rebase}${merge}"
-  (( worktree_count > 0 )) && result+=" [38;5;250m󰏫 ${worktree_count}"
+  (( worktree_count > 0 )) && result+="  ${worktree_count}"
   (( worktree_count > 0 && staged_count > 0 )) && result+=" |"
-  (( staged_count > 0 )) && result+=" [38;5;250m󰦉 ${staged_count}"
+  (( staged_count > 0 )) && result+="  ${staged_count}"
   (( stash_count > 0 )) && result+="  ${stash_count}"
   print -nr -- "$result"
 }
 
 _miel_versions() {
-  local index value color
+  local index=0 value color output
   local -a colors=("#d70000" "#ff5f00" "#ffaf00" "#e5a717")
-  for index in {0..9}; do
-    value="$($MIEL_VERSIONS_COMMAND "$index" 2>/dev/null)"
+  output=$(sh "$MIEL_VERSIONS_COMMAND" 2>/dev/null)
+  for value in "${(@f)output}"; do
     [[ -z $value ]] && continue
     color=${colors[$(( index % 4 + 1 ))]}
-    print -n -- "%F{$color}${value}%f"
-    (( index < 9 )) && print -n -- $'\u2060 '
+    (( index > 0 )) && print -nr -- $'\u2060 '
+    print -nr -- "%F{$color}${value//\%/%%}%f"
+    (( index++ ))
   done
+}
+
+_miel_preexec() {
+  MIEL_COMMAND_START=$EPOCHREALTIME
 }
 
 _miel_precmd() {
   local exit_status=$?
-  local git_info
+  local git_info versions duration_ms=''
+  if [[ -n $MIEL_COMMAND_START ]]; then
+    duration_ms=$(printf '%.0f' "$(( (EPOCHREALTIME - MIEL_COMMAND_START) * 1000 ))")
+  fi
+  MIEL_COMMAND_START=''
   git_info=$(_miel_git)
 
   PROMPT=''
@@ -78,11 +90,14 @@ _miel_precmd() {
   PROMPT+="%F{#E6A817}$(_miel_path)%f "
   [[ -n $git_info ]] && PROMPT+="%F{#FFC857}${git_info}%f "
   (( exit_status != 0 )) && PROMPT+="%F{#A66A2C}⁠ x %f"
-  PROMPT+=$'\n'
-  PROMPT+="$(_miel_versions)"
+  [[ -n $duration_ms ]] && PROMPT+="%F{#76664E}${duration_ms}ms%f"
+  RPROMPT=''
+  versions=$(_miel_versions)
+  [[ -n $versions ]] && PROMPT+=$'\n'"$versions"
   PROMPT+=$'\n%F{#FFC857}λ %f'
 }
 
 autoload -Uz add-zsh-hook
+add-zsh-hook preexec _miel_preexec
 add-zsh-hook precmd _miel_precmd
 _miel_precmd
