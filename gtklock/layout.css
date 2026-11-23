@@ -1,0 +1,28 @@
+/* Colors remain in the generated stylesheet and shared/palette.json */
+@import url("style.css");
+
+#window-box {
+  padding: 24px 32px;
+}
+
+#clock-label {
+  font-size: 24px;
+  font-weight: normal;
+}
+
+#date-label,
+#session-label {
+  margin-bottom: 8px;
+}
+
+#input-field,
+#unlock-button {
+  min-height: 24px;
+  padding: 4px 8px;
+  box-shadow: none;
+  background-image: none;
+}
+
+#unlock-button {
+  margin-top: 8px;
+}
