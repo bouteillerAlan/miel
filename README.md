@@ -10,7 +10,7 @@ Work well with [oasis moonlight](https://github.com/uhs-robert/oasis.nvim) (incl
 - [Pi miel](docs/pi.md): Miel theme and status footer.
 - [Oh My Zsh](docs/oh-my-zsh.md): native Zsh prompt with Miel colors, Git status and version indicators.
 - [tmux miel](docs/tmux.md): status bar, pane borders, and window labels.
-- [gtklock miel](docs/gtklock.md): terminal-style authentication panel with honey-gold Matrix rain.
+- [gtklock miel](docs/gtklock.md): terminal-style authentication panel with seasonal falling flakes.
 
 ### Nvim
 
@@ -118,7 +118,7 @@ Window labels are Fraktur `𝖆` (a) through `𝖟` (z). Higher indexes use thei
 
 ### [gtklock](https://github.com/jovanlanik/gtklock)
 
-Build the gtklock 4.0.x animation module and launch the theme:
+Build the gtklock 5.0.x animation module and launch the theme:
 
 ```sh
 make -C ~/.config/miel/gtklock

@@ -55,10 +55,10 @@ int main(int argc, char **argv) {
     if (!module) g_error("%s", g_module_error());
     guint *major = NULL, *minor = NULL;
     CreateWindow create_window = NULL;
-    if (!g_module_symbol(module, "module_major_version", (gpointer *)&major) || *major != 4 ||
+    if (!g_module_symbol(module, "module_major_version", (gpointer *)&major) || *major != 5 ||
         !g_module_symbol(module, "module_minor_version", (gpointer *)&minor) || *minor != 0 ||
         !g_module_symbol(module, "on_window_create", (gpointer *)&create_window)) {
-        g_error("Invalid gtklock v4.0 module ABI");
+        g_error("Invalid gtklock v5.0 module ABI");
     }
     create_window(NULL, &win);
     g_signal_connect(win.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);

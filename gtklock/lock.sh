@@ -13,7 +13,7 @@ pgrep -u "$(id -u)" -x gtklock >/dev/null && exit 0
 
 # Keep locking available if the module is absent or gtklock's ABI changes.
 case "$(gtklock --version)" in
-    'gtklock v4.0.'*)
+    'gtklock v5.0.'*)
         if [ -r "$theme/matrix.so" ] && [ -r "$theme/layout.ui" ] && [ -r "$theme/layout.css" ]; then
             exec gtklock --style "$theme/layout.css" --layout "$theme/layout.ui" \
                 --modules "$theme/matrix.so"

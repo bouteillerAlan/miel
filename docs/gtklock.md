@@ -1,7 +1,7 @@
 # gtklock
 
-A terminal-style authentication panel over honey-gold Matrix rain, inspired by tuigreet.
-Requires gtklock **4.0.x** and a compositor supporting `ext-session-lock-v1`.
+A terminal-style authentication panel over seasonal falling flakes, matching the Neovim dashboard.
+Requires gtklock **5.0.x** and a compositor supporting `ext-session-lock-v1`.
 GTK renders the interface; gtklock retains authentication and session locking.
 
 ## Build and launch
@@ -20,7 +20,7 @@ Rebuild after changing `matrix.c`; the compiled module is intentionally ignored 
 
 The launcher supplies the layout, stylesheet, module, and shared palette path.
 Concurrent launcher requests are serialized with a runtime lock file; an existing gtklock process is left alone.
-If the module is absent or gtklock is not version 4.0.x, it uses the original static Miel stylesheet instead.
+If the module is absent or gtklock is not version 5.0.x, it uses the original static Miel stylesheet instead.
 This fallback does not recover from a module crashing after locking; the compositor must keep the session locked.
 
 ## Configuration
@@ -40,24 +40,26 @@ hypridle and the compositor; an existing process alone does not prove the sessio
 
 ## Theme sources
 
-- `shared/palette.json`: shared colors, read directly by the animation module when the locker starts
+- `shared/palette.json`: shared colors for the static authentication panel
 - `cmd/build/main.go`: generates the existing `gtklock/style.css`; do not edit that generated file
 - `gtklock/layout.css`: imports the generated stylesheet and adds terminal-style sizing and spacing
 - `gtklock/layout.ui`: keeps gtklock's required widgets and authentication signals
 - `gtklock/matrix.c`: per-output drawing area behind the form, with no input or authentication handling
 
-The rain uses `cream` (`#FFF1CC`), `hot_gold` (`#FFC857`), and `dim_gold` (`#6F552C`), matching
-`/etc/greetd/config.toml`. It uses katakana/ASCII glyphs, 6–18-frame trails, 0.30–1.10 rows per frame,
-a 2% glyph mutation probability, and an approximately 30 FPS update limit.
-The brightest glyph is kept visible before aging; this is not a frame-identical port of tuigreet.
-Colors fall back to the values above if the palette is missing or invalid.
+The animation uses the dashboard's four-color palettes, seasonal greetings, and sparse emoji among `#` flakes.
+Flakes update every 150 ms, settle at the bottom, and flash and clear full rows; counters show cleared rows
+and generated flakes. Each output has independent animation state, reset on resize.
+Defaults are Christmas in December/January, St. Patrick's in March, Easter in April, Halloween in October,
+and retro otherwise. Override at launch with `MIEL_SEASON=retro|xmas|st_patricks|easter|halloween`.
+Unknown values use the calendar default. No palette-cycling key is registered, so password input is unchanged.
+The greeting cycles colors; the existing authentication panel stays above the animation.
 
 After editing shared colors, regenerate static themes with `go run ./cmd/build` from the repository root.
-The animation reads the palette at the next launch and does not need rebuilding for color changes.
+Seasonal animation colors live in `gtklock/matrix.c` and require rebuilding after changes.
 
 The panel shows time, date, the fixed session owner, password input, unlock action, and authentication status.
 It deliberately omits session selection, user switching, and program-launching controls.
-Font rendering and cell spacing differ from the Linux console; a monospace font with katakana coverage is recommended.
+A monospace font and an emoji fallback font are recommended.
 The module runs inside gtklock, so it is trusted code, not a sandboxed decoration.
 
 ## Non-locking preview and checks
@@ -90,4 +92,6 @@ Sources:
 - https://github.com/jovanlanik/gtklock/blob/v4.0.0/res/gtklock.ui
 - https://github.com/jovanlanik/gtklock/blob/v4.0.0/src/module.c
 
-The module is pinned to the 4.0 ABI. Review upstream structure changes before supporting another minor version.
+The module targets the 5.0 ABI, including 5.0.x patch releases. The window fields used by the module and
+its creation callback were checked against the installed gtklock 5.0.0 binary; their layout matches the
+vendored header. Review ABI changes before supporting another major or minor version.
